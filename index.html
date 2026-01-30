@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <title>IIGLA - Первый форум для предпринимателей новаторов</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="site-header__top">
+                <a href="#!" class="logo__image">
+                    <img src="./img/logo.png" alt="logo">
+                </a>
+                <div class="logo__text">
+                    <p>Первый форум для предпринимателей новаторов</p>
+                </div>
+            </div>
+
+            <a class="site-header__link">
+                <img src="./img/chat-1.png" alt="Animation" class="site-header__icon" id="animationIcon">
+            </a>
+
+            <div class="site-header__content">
+                <div class="site-header__description">
+                    <div class="site-header__title-container">
+                        <h1 id="firstTitle">ИИ уже сканирует Ваш сайт<span class="dots"></span></h1>
+                        <h1 id="secoundTitle" style="display: none;">Обнаружено минимум <br>2 угрозы</h1>
+                    </div>
+                    <form class="button-container" id="siteForm">
+                        <input 
+                            class="site-header__input"
+                            id="siteInput"
+                            type="text" 
+                            placeholder="Введите ваш сайт" 
+                            required
+                        >
+                        <button type="submit" class="button">Получить результаты</button>
+                    </form>
+                    <div class="button-container" id="buttonProblems" style="display: none;">
+                        <button class="button" id="button" onclick="chatEffect()">Решить проблемы</button>
+                    </div>
+                    <!-- Контейнер загрузки, который изначально СКРЫТ -->
+                    <div id="loading-container" class="button-container" style="display: none;">
+                        <img id="loader-img" class="loader-img" src="../img/loading-0.png">
+                    </div>
+                    <p class="site-header__text">Ваш сайт теряет клиентов? AI-аудит выявит все слабые места за 5 минут бесплатно..</p>
+                </div>
+                <figure class="fine-container" id="fineFigure">
+                    <img src="./img/fine.png" alt="Image" class="fineImg" id="fineImg">
+                </figure>
+                <figure class="robot-illustration" id="robotFigure">
+                    <img src="./img/robot-1.png" id="animationImage" alt="robot">
+                </figure>
+            </div>
+            <div class="site-header__tariffs tariffs"> 
+                <div class="tariffs__container">
+                    <div class="tariffs__description">
+                        <div class="tariffs__card tariff-card tariff-card--theme-dark">
+                            <div class="tariff-card__details">
+                                <h3 class="tariff-card__title">Обычный аудит</h3>
+                                <div class="tariff-card__row">
+                                    <div class="tariff-card__column">
+                                        <p class="tariff-card__time">Время: 2-5 дней</p>
+                                        <p class="tariff-card__price">Стоимость:  от 15 000 руб.</p>
+                                    </div>
+                                    <div class="tariff-card__column-right">
+                                        <p class="tariff-card__depth">Глубина: выборочная проверка</p>
+                                        <p class="tariff-card__update">Обновление:  разово</p>
+                                    </div>
+                                </div>
+                                <p class="tariff-card__option">Субъективный взгляд эксперта</p>
+                            </div>
+                        </div>
+                        <div class="tariffs__card tariff-card tariff-card--theme-light">
+                            <div class="tariff-card__details">
+                                <div class="tariff-card__header-wrapper">
+                                    <h3 class="tariff-card__title">АI-аудит
+                                    <span class="tariff-card__extra-title">//новый стандарт, принятый лидерами</span>
+                                    </h3>
+                                </div>
+                                <div class="tariff-card__row">
+                                    <div class="tariff-card__column">
+                                        <p class="tariff-card__time">Время: 5-15 минут</p>
+                                        <p class="tariff-card__price">Стоимость:  0 руб. (базовый)</p>
+                                    </div>
+                                    <div class="tariff-card__column-right">
+                                        <p class="tariff-card__depth">Глубина: всестраничный анализ</p>
+                                        <p class="tariff-card__update">Обновление:  постоянный мониторинг</p>
+                                    </div>
+                                </div>
+                                <p class="tariff-card__option">Полная беспристрастность данных</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="site-problems">
+        <div class="container">
+            <div class="site-problems__title-wrapper">
+                <h2 class="site-problems__title">Если не менее двух пунктов совпадают, то вы - наш клиент</h2>
+            </div>
+
+            <div class="site-problems__item site-problems__item--white-bg">
+                <h3 class="site-problems__item-title">Сайт медленный</h3>
+                <p class="site-problems__item-text">Вы теряете деньги каждую секунду: 53% пользователей уйдут, не дождавшись загрузки.</p>
+            </div>
+
+            <div class="site-problems__item site-problems__item--black-bg">
+                <h3 class="site-problems__item-title">Низкая конверсия</h3>
+                <p class="site-problems__item-text">Дизайн или текст не убеждают купить. Проблема есть, но где именно?</p>
+            </div>
+
+            <div class="site-problems__item site-problems__item--blue-bg">
+                <h3 class="site-problems__item-title">SEO не работает</h3>
+                <p class="site-problems__item-text">Вкладываетесь в контент, но в ТОПе — пустые сайты конкурентов.</p>
+            </div>
+
+            <div class="site-problems__item site-problems__item--white-bg">
+                <h3 class="site-problems__item-title">Правовые риски</h3>
+                <p class="site-problems__item-text">Отсутствие обязательных документов грозит штрафами и блокировкой сайта.</p>
+            </div>
+
+            <div class="site-problems__item site-problems__item--black-bg">
+                <h3 class="site-problems__item-title">Реклама не окупается</h3>
+                <p class="site-problems__item-text">Платный трафик есть, а заказов нет. Значит, «сливает» его сайт.</p>
+            </div>
+
+        </div>
+    </section>
+    <section class="site-benefits">
+        <div class="container">
+            <div class="site-benefits__title-wrapper">
+                <h2 class="site-benefits__title">Как работает наш AI-аудит</h2>
+            </div>
+
+            <div class="site-benefits__cards">
+                
+                <article class="benefit-card benefit-card--light">
+                    <div class="benefit-card__title-wrapper">
+                        <h4 class="benefit-card__main-title">
+                        AI-ассистент просканирует ваш сайт учитывая
+                        </h4>
+                    </div>
+                    <div class="benefit-card__value-wrapper">
+                        <div class="benefit-card__value">
+                            +100
+                        </div>
+                        <span class="benefit-card__unit">параметров</span>
+                    </div>
+                </article>
+
+                <article class="benefit-card benefit-card--dark">
+                    <div class="benefit-card__image-box">
+                        <img src="./img/benefit-card-1.png" alt="robot" class="benefit-card__image">
+                        <span class="benefit-card__step">//01</span>
+                    </div>
+                    <div class="benefit-card__desc-container">
+                        <h4 class="benefit-card__title">Анализ</h4>
+                        <p class="benefit-card__text">Вы вводите URL.<br>AI глубоко сканирует <br>все страницы.</p>
+                    </div>
+                </article>
+
+                <article class="benefit-card benefit-card--dark">
+                    <div class="benefit-card__image-box">
+                        <img src="./img/benefit-card-2.png" alt="robot" class="benefit-card__image">
+                        <span class="benefit-card__step">//02</span>
+                    </div>
+                    <div class="benefit-card__desc-container">
+                        <h4 class="benefit-card__title">Проверка</h4>
+                        <p class="benefit-card__text">ИИ оценивает сайт <br>по ключевым направлениям.</p>
+                    </div>
+                </article>
+
+                <article class="benefit-card benefit-card--dark">
+                    <div class="benefit-card__image-box">
+                        <img src="./img/benefit-card-3.png" alt="robot" class="benefit-card__image">
+                        <span class="benefit-card__step">//03</span>
+                    </div>
+                    <div class="benefit-card__desc-container">
+                        <h4 class="benefit-card__title">Отчет <br>и рекомендации</h4>
+                        <p class="benefit-card__text">Формируется детализированный <br>отчет с приоритетами. Получите четкий план действий.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <section class="site-diagnostics">
+        <div class="container">
+            <div class="site-diagnostics__timeline"></div>
+
+            <div class="site-diagnostics__row">
+                <div class="site-diagnostics__title-wrapper">
+                    <h2 class="site-diagnostics__main-title">Комплексная диагностика</h2>
+                    <span class="site-diagnostics__extra-title">по 4 ключевым направлениям</span>
+                </div>
+
+                <div class="site-diagnostics__column">
+                    <div class="site-diagnostics__item">
+                        <div class="site-diagnostics__title-container">
+                            <h5 class="site-diagnostics__title">Техническая часть</h5>
+                        </div>
+                        <p class="site-diagnostics__text">Скорость загрузки, адаптивность, безопасность, ошибки кода.</p>
+                    </div>
+                    <div class="site-diagnostics__item">
+                        <div class="site-diagnostics__title-container">
+                            <h5 class="site-diagnostics__title">SEO-оптимизация</h5>
+                        </div>
+                        <p class="site-diagnostics__text">Мета-теги, структура, индексация, внутренние ссылки.</p>
+                    </div>
+                    <div class="site-diagnostics__item">
+                        <div class="site-diagnostics__title-container">
+                            <h5 class="site-diagnostics__title">Юзабилити и дизайн</h5>
+                        </div>
+                        <p class="site-diagnostics__text">Удобство навигации, читаемость текстов, CTA-элементы, путь клиента.</p>
+                    </div>
+                    <div class="site-diagnostics__item">
+                        <div class="site-diagnostics__title-container">
+                            <h5 class="site-diagnostics__title">Контент и коммерция</h5>
+                        </div>
+                        <p class="site-diagnostics__text">Актуальность, убедительность, работа с возражениями, анализ форм.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="site-examples">
+        <div class="container">
+            <div class="site-examples__title-wrapper">
+                <h2 class="site-examples__title">Последние Аудиты сайтов</h2>
+            </div>
+
+            <div class="site-examples__cards">
+
+                <div class="example-card">
+                    <figure class="example-card__image-wrapper">
+                        <img src="./img/example-1.png" alt="example" class="example-card__image">
+                    </figure>
+                    <div class="example-card__text-wrapper">
+                        <p class="example-card__text">Обнаружено ошибок: 5</p>
+                        <p>Решили все проблемы за 1 час</p>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <figure class="example-card__image-wrapper">
+                        <img src="./img/example-2.png" alt="example" class="example-card__image">
+                    </figure>
+                    <div class="example-card__text-wrapper">
+                        <p class="example-card__text">Обнаружено ошибок: 12</p>
+                        <p>Решили все проблемы за 3 часа</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="site-reviews">
+        <div class="container">
+            <div class="site-reviews__title-wrapper">
+                <h2 class="site-reviews__title">Что говорят наши клиенты</h2>
+            </div>
+
+            <div class="site-reviews__list">
+                <article class="site-reviews__item reviews-card benefit-card--dark">
+                    
+                    <div class="reviews-card__header">
+                        <figure class="reviews-card__image-wrapper">
+                            <img src="./img/reviews-image-1.png" alt="Анна Петрова" class="reviews-card__image">
+                        </figure>
+                        
+                        <div class="reviews-card__desc">
+                            <h3 class="reviews-card__name">Анна Петрова</h3>
+                            <p class="reviews-card__speciality">Продукт-менеджер</p>
+                        </div>
+                    </div>
+                    
+                    <p class="reviews-card__text">
+                        “Потрясающий инструмент! Конверсия сайта выросла на 30% после внедрения рекомендаций. Раньше мы тратили недели на UX-аудит, теперь получаем результат за секунды.”
+                    </p>
+                    
+                </article>
+
+                <article class="site-reviews__item reviews-card benefit-card--dark">
+                    
+                    <div class="reviews-card__header">
+                        <figure class="reviews-card__image-wrapper">
+                            <img src="./img/reviews-image-1.png" alt="Анна Петрова" class="reviews-card__image">
+                        </figure>
+                        
+                        <div class="reviews-card__desc">
+                            <h3 class="reviews-card__name">Анна Петрова</h3>
+                            <p class="reviews-card__speciality">Продукт-менеджер</p>
+                        </div>
+                    </div>
+                    
+                    <p class="reviews-card__text">
+                        “Потрясающий инструмент! Конверсия сайта выросла на 30% после внедрения рекомендаций. Раньше мы тратили недели на UX-аудит, теперь получаем результат за секунды.”
+                    </p>
+                    
+                </article>
+
+                <article class="site-reviews__item reviews-card benefit-card--dark">
+                    
+                    <div class="reviews-card__header">
+                        <figure class="reviews-card__image-wrapper">
+                            <img src="./img/reviews-image-1.png" alt="Анна Петрова" class="reviews-card__image">
+                        </figure>
+                        
+                        <div class="reviews-card__desc">
+                            <h3 class="reviews-card__name">Анна Петрова</h3>
+                            <p class="reviews-card__speciality">Продукт-менеджер</p>
+                        </div>
+                    </div>
+                    
+                    <p class="reviews-card__text">
+                        “Потрясающий инструмент! Конверсия сайта выросла на 30% после внедрения рекомендаций. Раньше мы тратили недели на UX-аудит, теперь получаем результат за секунды.”
+                    </p>
+                    
+                </article>
+                <article class="site-reviews__item reviews-card benefit-card--dark">
+                    
+                    <div class="reviews-card__header">
+                        <figure class="reviews-card__image-wrapper">
+                            <img src="./img/reviews-image-1.png" alt="Анна Петрова" class="reviews-card__image">
+                        </figure>
+                        
+                        <div class="reviews-card__desc">
+                            <h3 class="reviews-card__name">Анна Петрова</h3>
+                            <p class="reviews-card__speciality">Продукт-менеджер</p>
+                        </div>
+                    </div>
+                    
+                    <p class="reviews-card__text">
+                        “Потрясающий инструмент! Конверсия сайта выросла на 30% после внедрения рекомендаций. Раньше мы тратили недели на UX-аудит, теперь получаем результат за секунды.”
+                    </p>
+                    
+                </article>
+                <article class="site-reviews__item reviews-card benefit-card--dark">
+                    
+                    <div class="reviews-card__header">
+                        <figure class="reviews-card__image-wrapper">
+                            <img src="./img/reviews-image-1.png" alt="Анна Петрова" class="reviews-card__image">
+                        </figure>
+                        
+                        <div class="reviews-card__desc">
+                            <h3 class="reviews-card__name">Анна Петрова</h3>
+                            <p class="reviews-card__speciality">Продукт-менеджер</p>
+                        </div>
+                    </div>
+                    
+                    <p class="reviews-card__text">
+                        “Потрясающий инструмент! Конверсия сайта выросла на 30% после внедрения рекомендаций. Раньше мы тратили недели на UX-аудит, теперь получаем результат за секунды.”
+                    </p>
+                    
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__container">
+                <div class="footer__row">
+
+                    <div class="footer__block">
+                        <div class="footer__logo-wrapper">
+                            <a href="#!" class="logo__image">
+                                <img src="./img/logo.png" alt="Logo" class="footer__image">
+                            </a>
+                        </div>
+                        <div class="footer__socials">
+                            <a href="#!" class="footer__social-link" aria-label="ВКонтакте">
+                                <img src="./img/vk.png" alt="ВКонтакте" class="footer__social-icon">
+                            </a>
+                            <a href="#!" class="footer__social-link" aria-label="Telegram">
+                                <img src="./img/telegram.png" alt="Telegram" class="footer__social-icon">
+                            </a>
+                        </div>
+                    </div>
+        
+                    <div class="footer__block">
+                        <div class="footer__contact-info">
+                            <a href="#!" class="contact-item contact-item--link">
+                                <span><img src="./img/footer-document.svg" alt="document"></span> Политика конфиденциальности
+                            </a>
+                            <a href="#!" class="contact-item contact-item--link">
+                                <span><img src="./img/footer-user.svg" alt="user"></span> Партнёрство
+                            </a>
+    
+                            <address class="contact-item contact-item--address">
+                                <span><img src="./img/footer-marker.svg" alt="marker"></span> Ульяновск, ул. Ленина, д. 89,<br>4 этаж, 432017
+                            </address>
+                            
+                            <a href="mailto:iigla@mail.ru" class="contact-item contact-item--email">
+                                <span><img src="./img/footer-plane.svg" alt="plane"></span> iigla@mail.ru
+                            </a>
+                        </div>
+                    </div>
+        
+                    <div class="footer__block">
+                        <div class="footer__map-container">
+                            <div class="footer__map-placeholder">
+                                <iframe class='footer__map-iframe' src="https://yandex.ru/map-widget/v1/?um=constructor%3A5b7008e6f4fb3b26d33de88e50116e8ec1dc570fdcdd0d4c0e1a07355a25e172&amp;source=constructor" width="705" height="303" frameborder="0"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        © AGATECH 2009-2025
+                    </div>
+                    <div class="footer-rights">
+                        Все права защищены. 2025 г.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
